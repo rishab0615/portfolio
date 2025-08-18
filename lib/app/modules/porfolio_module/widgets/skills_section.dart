@@ -1,20 +1,24 @@
 import 'package:flutter/material.dart';
 
+import '../../../theme/app_colors.dart';
+
 class SkillsSection extends StatelessWidget {
-  const SkillsSection({super.key});
+  final Key? sectionKey;
+  const SkillsSection({super.key, this.sectionKey});
 
   @override
   Widget build(BuildContext context) {
     return Container(
+      key: sectionKey,
       padding: const EdgeInsets.symmetric(vertical: 80, horizontal: 24),
       child: Column(
         children: [
           Text(
             'Expertise in Dart, Flutter, and UI/UX Design',
             textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-              fontSize: 36,
-            ),
+            style: Theme.of(
+              context,
+            ).textTheme.headlineLarge?.copyWith(fontSize: 36),
           ),
           const SizedBox(height: 16),
           Text(
@@ -22,7 +26,7 @@ class SkillsSection extends StatelessWidget {
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.bodyLarge?.copyWith(
               fontSize: 18,
-              color: const Color(0xFF6B7280),
+              color: AppColors.bodyText,
             ),
           ),
           const SizedBox(height: 60),
@@ -38,27 +42,28 @@ class SkillsSection extends StatelessWidget {
                 childAspectRatio: 1.2,
                 children: const [
                   SkillCard(
-                    icon: Icons.flutter_dash,
+                    name: "icons/flutter_icon.png",
                     title: 'Flutter',
-                    description: 'Cross-platform mobile development',
+                    description: 'Cross-platform mobile and web development',
                     color: Color(0xFF02569B),
                   ),
                   SkillCard(
-                    icon: Icons.code,
+                    name: "icons/dart_icon.png",
                     title: 'Dart',
                     description: 'Modern programming language',
-                    color: Color(0xFF0175C2),
+                    color: Color(0xF05105C2),
                   ),
                   SkillCard(
-                    icon: Icons.design_services,
+                    name: "icons/uiux_icon.png",
                     title: 'UI/UX Design',
                     description: 'User-centered design principles',
                     color: Color(0xFF059669),
                   ),
                   SkillCard(
-                    icon: Icons.api,
-                    title: 'REST APIs',
-                    description: 'Backend integration & data management',
+                    name: "icons/firebase_icon.png",
+                    title: 'Firebase',
+                    description:
+                        'Backend integration & data management with Firebase',
                     color: Color(0xFF10B981),
                   ),
                 ],
@@ -72,14 +77,14 @@ class SkillsSection extends StatelessWidget {
 }
 
 class SkillCard extends StatefulWidget {
-  final IconData icon;
+  final String name;
   final String title;
   final String description;
   final Color color;
 
   const SkillCard({
     super.key,
-    required this.icon,
+    required this.name,
     required this.title,
     required this.description,
     required this.color,
@@ -105,10 +110,7 @@ class _SkillCardState extends State<SkillCard>
     _scaleAnimation = Tween<double>(
       begin: 1.0,
       end: 1.05,
-    ).animate(CurvedAnimation(
-      parent: _controller,
-      curve: Curves.easeInOut,
-    ));
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
   }
 
   @override
@@ -136,7 +138,7 @@ class _SkillCardState extends State<SkillCard>
             child: Container(
               padding: const EdgeInsets.all(24),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: Theme.of(context).cardTheme.color,
                 borderRadius: BorderRadius.circular(16),
                 boxShadow: [
                   BoxShadow(
@@ -152,11 +154,7 @@ class _SkillCardState extends State<SkillCard>
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(
-                    widget.icon,
-                    size: 48,
-                    color: widget.color,
-                  ),
+                  Image.asset(widget.name),
                   const SizedBox(height: 16),
                   Text(
                     widget.title,
@@ -169,9 +167,9 @@ class _SkillCardState extends State<SkillCard>
                   Text(
                     widget.description,
                     textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: const Color(0xFF6B7280),
-                    ),
+                    style: Theme.of(
+                      context,
+                    ).textTheme.bodyMedium?.copyWith(color: AppColors.bodyText),
                   ),
                 ],
               ),

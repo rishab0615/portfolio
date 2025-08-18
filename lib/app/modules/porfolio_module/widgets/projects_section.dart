@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:portfolio/app/theme/app_colors.dart'; // Assuming AppColors is in this path
 
 class ProjectsSection extends StatelessWidget {
-  const ProjectsSection({super.key});
+  final Key? sectionKey;
+  const ProjectsSection({super.key, this.sectionKey});
 
   @override
   Widget build(BuildContext context) {
     return Container(
+      key: sectionKey,
       padding: const EdgeInsets.symmetric(vertical: 80, horizontal: 24),
-      color: const Color(0xFFF1F5F9),
+      color: Theme.of(context).scaffoldBackgroundColor,
       child: Column(
         children: [
           Text(
@@ -23,7 +26,7 @@ class ProjectsSection extends StatelessWidget {
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.bodyLarge?.copyWith(
               fontSize: 18,
-              color: const Color(0xFF6B7280),
+              color: AppColors.bodyText,
             ),
           ),
           const SizedBox(height: 60),
@@ -185,7 +188,7 @@ class _ProjectCardState extends State<ProjectCard>
                       widget.title,
                       style: Theme.of(context).textTheme.headlineLarge?.copyWith(
                         fontSize: 24,
-                        color: Colors.white,
+                        color: AppColors.onPrimary,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -193,7 +196,7 @@ class _ProjectCardState extends State<ProjectCard>
                     Text(
                       widget.description,
                       style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        color: Colors.white.withOpacity(0.9),
+                        color: AppColors.onPrimary.withOpacity(0.9),
                         height: 1.5,
                       ),
                     ),
@@ -208,13 +211,13 @@ class _ProjectCardState extends State<ProjectCard>
                             vertical: 6,
                           ),
                           decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.2),
+                            color: AppColors.onPrimary.withOpacity(0.2),
                             borderRadius: BorderRadius.circular(16),
                           ),
                           child: Text(
                             tech,
                             style: const TextStyle(
-                              color: Colors.white,
+                              color: AppColors.onPrimary,
                               fontSize: 12,
                               fontWeight: FontWeight.w500,
                             ),
@@ -227,19 +230,19 @@ class _ProjectCardState extends State<ProjectCard>
                       children: [
                         TextButton.icon(
                           onPressed: () {},
-                          icon: const Icon(Icons.launch, color: Colors.white),
+                          icon: const Icon(Icons.launch, color: AppColors.onPrimary),
                           label: const Text(
                             'View Demo',
-                            style: TextStyle(color: Colors.white),
+                            style: TextStyle(color: AppColors.onPrimary),
                           ),
                         ),
                         const SizedBox(width: 16),
                         TextButton.icon(
                           onPressed: () {},
-                          icon: const Icon(Icons.code, color: Colors.white),
+                          icon: const Icon(Icons.code, color: AppColors.onPrimary),
                           label: const Text(
                             'Source Code',
-                            style: TextStyle(color: Colors.white),
+                            style: TextStyle(color: AppColors.onPrimary),
                           ),
                         ),
                       ],

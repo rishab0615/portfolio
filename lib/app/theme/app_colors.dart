@@ -4,6 +4,7 @@ class AppColors {
   // Primary Palette
   static const Color primary = Color(0xFF6366F1); // Indigo
   static const Color secondary = Color(0xFF8B5CF6); // Purple
+  static const Color tertiary = Color(0xFF06B6D4); // Cyan/Teal
 
   // Background & Surface
   static const Color background = Color(0xFF0F0F23); // Deep dark blue

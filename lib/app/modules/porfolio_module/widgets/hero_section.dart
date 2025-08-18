@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 
+import '../../../theme/app_colors.dart';
+
 class HeroSection extends StatefulWidget {
   final homeKey;
-  const HeroSection({super.key,required this.homeKey});
+  const HeroSection({super.key, required this.homeKey});
 
   @override
   State<HeroSection> createState() => _HeroSectionState();
@@ -38,7 +40,9 @@ class _HeroSectionState extends State<HeroSection>
     _slideAnimation =
         Tween<Offset>(begin: const Offset(0, 0.3), end: Offset.zero).animate(
           CurvedAnimation(
-              parent: _animationController, curve: Curves.easeOutCubic),
+            parent: _animationController,
+            curve: Curves.easeOutCubic,
+          ),
         );
 
     _pulseAnimation = Tween<double>(begin: 0.95, end: 1.05).animate(
@@ -74,22 +78,22 @@ class _HeroSectionState extends State<HeroSection>
                   position: _slideAnimation,
                   child: isMobile
                       ? Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      _buildTextSection(),
-                      const SizedBox(height: 40),
-                      _buildAnimationSection(),
-                    ],
-                  )
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            _buildTextSection(),
+                            const SizedBox(height: 40),
+                            _buildAnimationSection(),
+                          ],
+                        )
                       : Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      _buildTextSection(),
-                      const SizedBox(width: 40),
-                      _buildAnimationSection(),
-                    ],
-                  ),
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            _buildTextSection(),
+                            const SizedBox(width: 40),
+                            _buildAnimationSection(),
+                          ],
+                        ),
                 ),
               );
             },
@@ -107,9 +111,9 @@ class _HeroSectionState extends State<HeroSection>
         ShaderMask(
           shaderCallback: (bounds) => const LinearGradient(
             colors: [
-              Color(0xFF6366F1),
-              Color(0xFF8B5CF6),
-              Color(0xFF06B6D4)
+              AppColors.primary,
+              AppColors.secondary,
+              AppColors.tertiary,
             ],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
@@ -119,7 +123,7 @@ class _HeroSectionState extends State<HeroSection>
             style: Theme.of(context).textTheme.displayLarge?.copyWith(
               fontSize: 42,
               fontWeight: FontWeight.bold,
-              color: Colors.white,
+              color: AppColors.onSurface,
             ),
           ),
         ),
@@ -128,10 +132,10 @@ class _HeroSectionState extends State<HeroSection>
           constraints: const BoxConstraints(maxWidth: 500),
           child: Text(
             "I create beautiful, fast and responsive apps & websites "
-                "using Flutter, delivering seamless experiences on Android, iOS, and the Web.",
+            "using Flutter, delivering seamless experiences on Android, iOS, and the Web.",
             style: Theme.of(context).textTheme.bodyLarge?.copyWith(
               fontSize: 18,
-              color: const Color(0xFFCBD5E1),
+              color: AppColors.bodyText,
             ),
           ),
         ),
@@ -141,44 +145,70 @@ class _HeroSectionState extends State<HeroSection>
             Container(
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
-                  colors: [Color(0xFF6366F1), Color(0xFF8B5CF6)],
+                  colors: [AppColors.primary, AppColors.secondary],
                 ),
                 borderRadius: BorderRadius.circular(12),
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xFF6366F1).withOpacity(0.3),
+                    color: AppColors.primary.withOpacity(0.3),
                     blurRadius: 12,
                     offset: const Offset(0, 4),
                   ),
                 ],
               ),
-              child: ElevatedButton.icon(
-                onPressed: () {},
-                icon: const Icon(Icons.download),
-                label: const Text("Download CV"),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.transparent,
-                  shadowColor: Colors.transparent,
-                  padding:
-                  const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
+              child: GestureDetector(
+                onTap: () {
+                  // Handle Download CV tap
+                },
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 32,
+                    vertical: 16,
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.download, color: AppColors.onPrimary),
+                      const SizedBox(width: 8),
+                      Text(
+                        "Download CV",
+                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                          color: AppColors.onPrimary,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
             const SizedBox(width: 16),
             Container(
               decoration: BoxDecoration(
-                border: Border.all(color: const Color(0xFF6366F1), width: 2),
+                border: Border.all(color: AppColors.primary, width: 2),
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: OutlinedButton.icon(
-                onPressed: () {},
-                icon: const Icon(Icons.email),
-                label: const Text("Contact Me"),
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: const Color(0xFF6366F1),
-                  side: BorderSide.none,
-                  padding:
-                  const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
+              child: GestureDetector(
+                onTap: () {
+                  // Handle Contact Me tap
+                },
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 32,
+                    vertical: 16,
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.email, color: AppColors.primary),
+                      const SizedBox(width: 8),
+                      Text(
+                        "Contact Me",
+                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                          color: AppColors.primary,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -189,32 +219,18 @@ class _HeroSectionState extends State<HeroSection>
   }
 
   Widget _buildAnimationSection() {
-    return AnimatedBuilder(
-      animation: _pulseAnimation,
-      builder: (context, child) {
-        return Transform.scale(
-          scale: _pulseAnimation.value,
-          child: Container(
-
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              // boxShadow: [
-              //   BoxShadow(
-              //     color: const Color(0xFF6366F1).withOpacity(0.4),
-              //     blurRadius: 30,
-              //     spreadRadius: 5,
-              //   ),
-              // ],
-            ),
-            child: ClipOval(
-              child: Lottie.asset(
-                "animation/coding_animation.json",
-                fit: BoxFit.cover,
-              ),
-            ),
-          ),
-        );
-      },
+    return Container(
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        // boxShadow: [
+        //   BoxShadow(
+        //     color: const Color(0xFF6366F1).withOpacity(0.4),
+        //     blurRadius: 30,
+        //     spreadRadius: 5,
+        //   ),
+        // ],
+      ),
+      child: Lottie.asset("animation/coding_animation.json"),
     );
   }
 }

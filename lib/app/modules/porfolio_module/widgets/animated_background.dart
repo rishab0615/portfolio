@@ -45,8 +45,8 @@ class _AnimatedBackgroundState extends State<AnimatedBackground>
       vsync: this,
     )..repeat();
 
-    // Initialize gentle floating particles
-    particles = List.generate(25, (index) => Particle());
+    // More particles
+    particles = List.generate(45, (index) => Particle());
   }
 
   @override
@@ -79,17 +79,26 @@ class _AnimatedBackgroundState extends State<AnimatedBackground>
                       Color.lerp(
                         const Color(0xFF0A0A0F),
                         const Color(0xFF0F0F1A),
-                        (math.sin(_gradientController.value * 0.5 * math.pi) + 1) / 4 + 0.5,
+                        (math.sin(_gradientController.value * 0.5 * math.pi) +
+                                    1) /
+                                4 +
+                            0.5,
                       )!,
                       Color.lerp(
                         const Color(0xFF0F0F1A),
                         const Color(0xFF0A0F1C),
-                        (math.cos(_gradientController.value * 0.3 * math.pi) + 1) / 6 + 0.5,
+                        (math.cos(_gradientController.value * 0.3 * math.pi) +
+                                    1) /
+                                6 +
+                            0.5,
                       )!,
                       Color.lerp(
                         const Color(0xFF0A0F1C),
                         const Color(0xFF0F0F1A),
-                        (math.sin(_gradientController.value * 0.4 * math.pi) + 1) / 5 + 0.5,
+                        (math.sin(_gradientController.value * 0.4 * math.pi) +
+                                    1) /
+                                5 +
+                            0.5,
                       )!,
                     ],
                     stops: const [0.0, 0.5, 1.0],
@@ -115,9 +124,11 @@ class _AnimatedBackgroundState extends State<AnimatedBackground>
             animation: _controller1,
             builder: (context, child) {
               return Positioned(
-                left: MediaQuery.of(context).size.width * 0.1 +
+                left:
+                    MediaQuery.of(context).size.width * 0.1 +
                     100 * math.sin(_controller1.value * 2 * math.pi),
-                top: MediaQuery.of(context).size.height * 0.2 +
+                top:
+                    MediaQuery.of(context).size.height * 0.2 +
                     80 * math.cos(_controller1.value * 2 * math.pi),
                 child: Container(
                   width: 120,
@@ -126,16 +137,16 @@ class _AnimatedBackgroundState extends State<AnimatedBackground>
                     shape: BoxShape.circle,
                     boxShadow: [
                       BoxShadow(
-                        color: const Color(0xFF6366F1).withOpacity(0.08),
-                        blurRadius: 30,
-                        spreadRadius: 5,
+                        color: const Color(0xFF6366F1).withOpacity(0.12),
+                        blurRadius: 40,
+                        spreadRadius: 8,
                       ),
                     ],
                     gradient: RadialGradient(
                       colors: [
-                        const Color(0xFF6366F1).withOpacity(0.15),
-                        const Color(0xFF8B5CF6).withOpacity(0.08),
-                        const Color(0xFF06B6D4).withOpacity(0.04),
+                        const Color(0xFF6366F1).withOpacity(0.25),
+                        const Color(0xFF8B5CF6).withOpacity(0.15),
+                        const Color(0xFF06B6D4).withOpacity(0.08),
                         Colors.transparent,
                       ],
                       stops: const [0.0, 0.4, 0.7, 1.0],
@@ -150,9 +161,11 @@ class _AnimatedBackgroundState extends State<AnimatedBackground>
             animation: _controller2,
             builder: (context, child) {
               return Positioned(
-                right: MediaQuery.of(context).size.width * 0.1 +
+                right:
+                    MediaQuery.of(context).size.width * 0.1 +
                     80 * math.cos(_controller2.value * 2 * math.pi),
-                top: MediaQuery.of(context).size.height * 0.4 +
+                top:
+                    MediaQuery.of(context).size.height * 0.4 +
                     120 * math.sin(_controller2.value * 1.5 * math.pi),
                 child: Container(
                   width: 90,
@@ -161,16 +174,16 @@ class _AnimatedBackgroundState extends State<AnimatedBackground>
                     shape: BoxShape.circle,
                     boxShadow: [
                       BoxShadow(
-                        color: const Color(0xFFEC4899).withOpacity(0.06),
-                        blurRadius: 25,
-                        spreadRadius: 3,
+                        color: const Color(0xFFEC4899).withOpacity(0.1),
+                        blurRadius: 35,
+                        spreadRadius: 6,
                       ),
                     ],
                     gradient: RadialGradient(
                       colors: [
-                        const Color(0xFFEC4899).withOpacity(0.12),
-                        const Color(0xFF8B5CF6).withOpacity(0.06),
-                        const Color(0xFF06B6D4).withOpacity(0.03),
+                        const Color(0xFFEC4899).withOpacity(0.2),
+                        const Color(0xFF8B5CF6).withOpacity(0.12),
+                        const Color(0xFF06B6D4).withOpacity(0.06),
                         Colors.transparent,
                       ],
                       stops: const [0.0, 0.3, 0.6, 1.0],
@@ -185,9 +198,11 @@ class _AnimatedBackgroundState extends State<AnimatedBackground>
             animation: _controller3,
             builder: (context, child) {
               return Positioned(
-                left: MediaQuery.of(context).size.width * 0.3 +
+                left:
+                    MediaQuery.of(context).size.width * 0.3 +
                     150 * math.cos(_controller3.value * 1.2 * math.pi),
-                bottom: MediaQuery.of(context).size.height * 0.15 +
+                bottom:
+                    MediaQuery.of(context).size.height * 0.15 +
                     100 * math.sin(_controller3.value * 1.8 * math.pi),
                 child: Container(
                   width: 100,
@@ -196,16 +211,16 @@ class _AnimatedBackgroundState extends State<AnimatedBackground>
                     shape: BoxShape.circle,
                     boxShadow: [
                       BoxShadow(
-                        color: const Color(0xFF06B6D4).withOpacity(0.07),
-                        blurRadius: 28,
-                        spreadRadius: 4,
+                        color: const Color(0xFF06B6D4).withOpacity(0.1),
+                        blurRadius: 38,
+                        spreadRadius: 7,
                       ),
                     ],
                     gradient: RadialGradient(
                       colors: [
-                        const Color(0xFF06B6D4).withOpacity(0.13),
-                        const Color(0xFF3B82F6).withOpacity(0.07),
-                        const Color(0xFF8B5CF6).withOpacity(0.03),
+                        const Color(0xFF06B6D4).withOpacity(0.2),
+                        const Color(0xFF3B82F6).withOpacity(0.12),
+                        const Color(0xFF8B5CF6).withOpacity(0.06),
                         Colors.transparent,
                       ],
                       stops: const [0.0, 0.3, 0.7, 1.0],
@@ -257,18 +272,18 @@ class Particle {
   double angle;
 
   Particle()
-      : x = math.Random().nextDouble(),
-        y = math.Random().nextDouble(),
-        size = math.Random().nextDouble() * 1.5 + 0.5,
-        speed = math.Random().nextDouble() * 0.008 + 0.002,
-        opacity = math.Random().nextDouble() * 0.2 + 0.05,
-        angle = math.Random().nextDouble() * 2 * math.pi,
-        color = [
-          const Color(0xFF6366F1),
-          const Color(0xFF8B5CF6),
-          const Color(0xFF06B6D4),
-          const Color(0xFF10B981),
-        ][math.Random().nextInt(4)];
+    : x = math.Random().nextDouble(),
+      y = math.Random().nextDouble(),
+      size = math.Random().nextDouble() * 2.5 + 1.0, // bigger particles
+      speed = math.Random().nextDouble() * 0.008 + 0.002,
+      opacity = math.Random().nextDouble() * 0.25 + 0.08, // more visible
+      angle = math.Random().nextDouble() * 2 * math.pi,
+      color = [
+        const Color(0xFF6366F1),
+        const Color(0xFF8B5CF6),
+        const Color(0xFF06B6D4),
+        const Color(0xFF10B981),
+      ][math.Random().nextInt(4)];
 
   void update() {
     x += math.cos(angle) * speed;
@@ -298,12 +313,12 @@ class ParticlePainter extends CustomPainter {
 
       final paint = Paint()
         ..color = particle.color.withOpacity(particle.opacity)
-        ..maskFilter = MaskFilter.blur(BlurStyle.normal, particle.size);
+        ..maskFilter = MaskFilter.blur(
+          BlurStyle.normal,
+          particle.size * 2,
+        ); // stronger glow
 
-      final center = Offset(
-        particle.x * size.width,
-        particle.y * size.height,
-      );
+      final center = Offset(particle.x * size.width, particle.y * size.height);
 
       canvas.drawCircle(center, particle.size, paint);
 
@@ -340,13 +355,12 @@ class AnimatedGridPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..strokeWidth = 0.5;
+    final paint = Paint()..strokeWidth = 0.7; // thicker grid lines
 
-    const spacing = 120.0;
-    final opacity = 0.02 + 0.01 * math.sin(animationValue * 0.5 * math.pi);
+    const spacing = 100.0; // denser grid
+    final opacity = 0.04 + 0.02 * math.sin(animationValue * 0.5 * math.pi);
 
-    paint.color = const Color(0xFF6366F1).withOpacity(opacity);
+    paint.color = const Color(0xFFB5B5F8).withOpacity(opacity);
 
     // Draw gentle animated vertical lines
     for (double x = 0; x < size.width; x += spacing) {

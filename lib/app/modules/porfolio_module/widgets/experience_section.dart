@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:portfolio/app/theme/app_colors.dart'; // Assuming AppColors is in this path
 
 class ExperienceSection extends StatelessWidget {
-  const ExperienceSection({super.key});
+  final Key? sectionKey;
+  const ExperienceSection({super.key, this.sectionKey});
 
   @override
   Widget build(BuildContext context) {
     return Container(
+      key: sectionKey,
       padding: const EdgeInsets.symmetric(vertical: 80, horizontal: 24),
       child: Column(
         children: [
@@ -22,7 +25,7 @@ class ExperienceSection extends StatelessWidget {
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.bodyLarge?.copyWith(
               fontSize: 18,
-              color: const Color(0xFF6B7280),
+              color: AppColors.bodyText,
             ),
           ),
           const SizedBox(height: 60),
@@ -93,10 +96,10 @@ class ExperienceCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(32),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Theme.of(context).cardTheme.color,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: const Color(0xFF059669).withOpacity(0.2),
+          color: AppColors.tertiary.withOpacity(0.2),
           width: 1,
         ),
         boxShadow: [
@@ -117,7 +120,7 @@ class ExperienceCard extends StatelessWidget {
                 width: 12,
                 height: 12,
                 decoration: const BoxDecoration(
-                  color: Color(0xFF059669),
+                  color: AppColors.tertiary,
                   shape: BoxShape.circle,
                 ),
               ),
@@ -137,7 +140,7 @@ class ExperienceCard extends StatelessWidget {
                     Text(
                       '$company • $period',
                       style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        color: const Color(0xFF059669),
+                        color: AppColors.tertiary,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -156,7 +159,7 @@ class ExperienceCard extends StatelessWidget {
                   description,
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                     height: 1.6,
-                    color: const Color(0xFF6B7280),
+                    color: AppColors.bodyText,
                   ),
                 ),
                 const SizedBox(height: 16),
@@ -176,14 +179,14 @@ class ExperienceCard extends StatelessWidget {
                         const Icon(
                           Icons.check_circle,
                           size: 16,
-                          color: Color(0xFF10B981),
+                          color: AppColors.tertiary,
                         ),
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
                             achievement,
                             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                              color: const Color(0xFF6B7280),
+                              color: AppColors.bodyText,
                             ),
                           ),
                         ),
