@@ -1,72 +1,58 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
+import '../../../data/portfolio_data.dart';
 import '../../../theme/app_colors.dart';
+import '../../../theme/app_spacing.dart';
+import '../../../utils/responsive.dart';
+import '../../../widgets/glass_card.dart';
+import '../../../widgets/scroll_reveal.dart';
+import '../../../widgets/section_header.dart';
+import '../../../widgets/skill_icon.dart';
 
 class SkillsSection extends StatelessWidget {
   final Key? sectionKey;
+
   const SkillsSection({super.key, this.sectionKey});
 
   @override
   Widget build(BuildContext context) {
+    final columns = Responsive.skillColumns(context);
+    final vPad = Responsive.sectionVerticalPadding(context);
+    final isMobile = Responsive.isMobile(context);
+
     return Container(
       key: sectionKey,
-      padding: const EdgeInsets.symmetric(vertical: 80, horizontal: 24),
+      padding: EdgeInsets.symmetric(vertical: vPad),
       child: Column(
         children: [
-          Text(
-            'Expertise in Dart, Flutter, and UI/UX Design',
-            textAlign: TextAlign.center,
-            style: Theme.of(
-              context,
-            ).textTheme.headlineLarge?.copyWith(fontSize: 36),
-          ),
-          const SizedBox(height: 16),
-          Text(
-            'Building robust mobile applications with modern technologies',
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-              fontSize: 18,
-              color: AppColors.bodyText,
+          const ScrollReveal(
+            child: SectionHeader(
+              badge: 'SKILLS',
+              title: 'Technologies I Work With',
+              subtitle:
+                  'Flutter · Dart · Firebase · MVVM · APIs · Payments · CI/CD · Web',
             ),
           ),
-          const SizedBox(height: 60),
+          SizedBox(height: isMobile ? 24 : 32),
           LayoutBuilder(
             builder: (context, constraints) {
-              final crossAxisCount = constraints.maxWidth > 800 ? 4 : 2;
-              return GridView.count(
+              return GridView.builder(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
-                crossAxisCount: crossAxisCount,
-                crossAxisSpacing: 24,
-                mainAxisSpacing: 24,
-                childAspectRatio: 1.2,
-                children: const [
-                  SkillCard(
-                    name: "icons/flutter_icon.png",
-                    title: 'Flutter',
-                    description: 'Cross-platform mobile and web development',
-                    color: Color(0xFF02569B),
-                  ),
-                  SkillCard(
-                    name: "icons/dart_icon.png",
-                    title: 'Dart',
-                    description: 'Modern programming language',
-                    color: Color(0xF05105C2),
-                  ),
-                  SkillCard(
-                    name: "icons/uiux_icon.png",
-                    title: 'UI/UX Design',
-                    description: 'User-centered design principles',
-                    color: Color(0xFF059669),
-                  ),
-                  SkillCard(
-                    name: "icons/firebase_icon.png",
-                    title: 'Firebase',
-                    description:
-                        'Backend integration & data management with Firebase',
-                    color: Color(0xFF10B981),
-                  ),
-                ],
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: columns,
+                  crossAxisSpacing: AppSpacing.md,
+                  mainAxisSpacing: AppSpacing.sm,
+                  childAspectRatio: Responsive.skillCardAspectRatio(columns),
+                ),
+                itemCount: PortfolioData.skills.length,
+                itemBuilder: (context, index) {
+                  return ScrollReveal(
+                    index: index,
+                    child: SkillCard(skill: PortfolioData.skills[index]),
+                  );
+                },
               );
             },
           ),
@@ -76,106 +62,56 @@ class SkillsSection extends StatelessWidget {
   }
 }
 
-class SkillCard extends StatefulWidget {
-  final String name;
-  final String title;
-  final String description;
-  final Color color;
+class SkillCard extends StatelessWidget {
+  final SkillItem skill;
 
-  const SkillCard({
-    super.key,
-    required this.name,
-    required this.title,
-    required this.description,
-    required this.color,
-  });
-
-  @override
-  State<SkillCard> createState() => _SkillCardState();
-}
-
-class _SkillCardState extends State<SkillCard>
-    with SingleTickerProviderStateMixin {
-  late AnimationController _controller;
-  late Animation<double> _scaleAnimation;
-  bool _isHovered = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = AnimationController(
-      duration: const Duration(milliseconds: 200),
-      vsync: this,
-    );
-    _scaleAnimation = Tween<double>(
-      begin: 1.0,
-      end: 1.05,
-    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
+  const SkillCard({super.key, required this.skill});
 
   @override
   Widget build(BuildContext context) {
-    return MouseRegion(
-      onEnter: (_) {
-        setState(() => _isHovered = true);
-        _controller.forward();
-      },
-      onExit: (_) {
-        setState(() => _isHovered = false);
-        _controller.reverse();
-      },
-      child: AnimatedBuilder(
-        animation: _scaleAnimation,
-        builder: (context, child) {
-          return Transform.scale(
-            scale: _scaleAnimation.value,
-            child: Container(
-              padding: const EdgeInsets.all(24),
-              decoration: BoxDecoration(
-                color: Theme.of(context).cardTheme.color,
-                borderRadius: BorderRadius.circular(16),
-                boxShadow: [
-                  BoxShadow(
-                    color: _isHovered
-                        ? widget.color.withOpacity(0.2)
-                        : Colors.black.withOpacity(0.1),
-                    blurRadius: _isHovered ? 20 : 10,
-                    spreadRadius: _isHovered ? 2 : 0,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
-              ),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Image.asset(widget.name),
-                  const SizedBox(height: 16),
-                  Text(
-                    widget.title,
-                    style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    widget.description,
-                    textAlign: TextAlign.center,
-                    style: Theme.of(
-                      context,
-                    ).textTheme.bodyMedium?.copyWith(color: AppColors.bodyText),
-                  ),
-                ],
-              ),
+    return GlassCard(
+      glowColor: skill.color,
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.sm,
+        vertical: AppSpacing.md,
+      ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          SkillIconBox(
+            accent: skill.color,
+            icon: SkillIcon(
+              assetPath: skill.assetPath,
+              fallback: skill.icon,
+              color: skill.color,
             ),
-          );
-        },
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          Text(
+            skill.title,
+            textAlign: TextAlign.center,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: GoogleFonts.spaceGrotesk(
+              fontSize: Responsive.isMobile(context) ? 15 : 17,
+              fontWeight: FontWeight.w600,
+              color: AppColors.onSurface,
+              height: 1.2,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          Text(
+            skill.description,
+            textAlign: TextAlign.center,
+            maxLines: 3,
+            overflow: TextOverflow.ellipsis,
+            style: GoogleFonts.inter(
+              fontSize: 11,
+              color: AppColors.bodyText,
+              height: 1.45,
+            ),
+          ),
+        ],
       ),
     );
   }

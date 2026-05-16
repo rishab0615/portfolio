@@ -15,10 +15,10 @@ class PortfolioApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
-      title: 'Flutter Developer Portfolio',
-      // ✅ Global MouseRegion wrapper
+      title: 'Rishab Sharma — Flutter Developer',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.darkTheme,
+      initialRoute: Routes.PORFOLIO,
       getPages: AppPages.pages,
     );
   }

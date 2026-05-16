@@ -9,57 +9,92 @@ class PortfolioController extends GetxController {
   final experienceKey = GlobalKey();
   final contactKey = GlobalKey();
 
-  final RxBool isHomeHovered = false.obs;
-  final RxBool isAboutHovered = false.obs;
-  final RxBool isProjectsHovered = false.obs;
-  final RxBool isContactHovered = false.obs;
-
-  final RxInt selectedSectionIndex = 0.obs; // 0 for Home, 1 for About, 2 for Projects, 3 for Contact
-
+  final RxInt selectedSectionIndex = 0.obs;
   final RxDouble scrollProgress = 0.0.obs;
+  final RxBool isNavScrolled = false.obs;
+  final RxBool isMobileMenuOpen = false.obs;
+  final RxBool isPageLoaded = false.obs;
+  final Rx<Offset> pointer = Offset.zero.obs;
 
-  void setSelectedSection(int index) => selectedSectionIndex.value = index;
+  final List<GlobalKey> sectionKeys = [];
 
-  final Rx<Offset> pointer = Offset(0, 0).obs;
   void setPointer(Offset value) => pointer.value = value;
-  void setHomeHovered(bool value) => isHomeHovered.value = value;
-  void setAboutHovered(bool value) => isAboutHovered.value = value;
-  void setProjectsHovered(bool value) => isProjectsHovered.value = value;
-  void setContactHovered(bool value) => isContactHovered.value = value;
+
+  @override
+  void onInit() {
+    super.onInit();
+    sectionKeys.addAll([homeKey, aboutKey, projectsKey, experienceKey, contactKey]);
+    scrollController.addListener(_onScroll);
+    Future.delayed(const Duration(milliseconds: 400), () {
+      isPageLoaded.value = true;
+    });
+  }
+
+  void _onScroll() {
+    if (!scrollController.hasClients) return;
+
+    final maxScroll = scrollController.position.maxScrollExtent;
+    final currentScroll = scrollController.offset;
+    scrollProgress.value =
+        maxScroll > 0 ? (currentScroll / maxScroll).clamp(0.0, 1.0) : 0.0;
+    isNavScrolled.value = currentScroll > 48;
+    _updateActiveSection();
+  }
+
+  void _updateActiveSection() {
+    int active = 0;
+
+    for (var i = 0; i < sectionKeys.length; i++) {
+      final ctx = sectionKeys[i].currentContext;
+      if (ctx == null) continue;
+      final box = ctx.findRenderObject() as RenderBox?;
+      if (box == null) continue;
+      final position = box.localToGlobal(Offset.zero).dy;
+      if (position <= 120) active = i;
+    }
+
+    if (selectedSectionIndex.value != active) {
+      selectedSectionIndex.value = active;
+    }
+  }
 
   void scrollToTop() {
     scrollController.animateTo(
       0,
       duration: const Duration(milliseconds: 800),
-      curve: Curves.easeInOut,
+      curve: Curves.easeInOutCubic,
     );
+    closeMobileMenu();
   }
 
   void scrollToSection(GlobalKey key, int index) {
+    final ctx = key.currentContext;
+    if (ctx == null) return;
+
     Scrollable.ensureVisible(
-      key.currentContext!,
-      duration: const Duration(milliseconds: 600),
-      curve: Curves.easeInOut,
+      ctx,
+      duration: const Duration(milliseconds: 700),
+      curve: Curves.easeInOutCubic,
+      alignment: 0.08,
     );
-    setSelectedSection(index);
+    selectedSectionIndex.value = index;
+    closeMobileMenu();
   }
 
-  @override
-  void onInit() {
-    super.onInit();
-    scrollController.addListener(_updateScrollProgress);
+  void scrollToSectionByIndex(int index) {
+    if (index < 0 || index >= sectionKeys.length) return;
+    scrollToSection(sectionKeys[index], index);
   }
 
-  void _updateScrollProgress() {
-    if (!scrollController.hasClients) return;
+  void toggleMobileMenu() => isMobileMenuOpen.value = !isMobileMenuOpen.value;
 
-    final maxScroll = scrollController.position.maxScrollExtent;
-    final currentScroll = scrollController.offset;
-    scrollProgress.value = (currentScroll / maxScroll).clamp(0.0, 1.0);
+  void closeMobileMenu() {
+    if (isMobileMenuOpen.value) isMobileMenuOpen.value = false;
   }
 
   @override
   void onClose() {
+    scrollController.removeListener(_onScroll);
     scrollController.dispose();
     super.onClose();
   }

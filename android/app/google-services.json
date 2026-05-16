@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "854195056233",
+    "project_id": "rishabsharma",
+    "storage_bucket": "rishabsharma.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:854195056233:android:e4a3dc8b85280678f4bcf8",
+        "android_client_info": {
+          "package_name": "com.example.portfolio"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAW-6URuIlF07RbOQ63EfAoOK0riSvuh6A"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

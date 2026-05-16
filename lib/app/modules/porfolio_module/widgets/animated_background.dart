@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'dart:math' as math;
 
+import '../../../utils/responsive.dart';
+
 class AnimatedBackground extends StatefulWidget {
   const AnimatedBackground({super.key});
 
@@ -45,8 +47,20 @@ class _AnimatedBackgroundState extends State<AnimatedBackground>
       vsync: this,
     )..repeat();
 
-    // More particles
-    particles = List.generate(45, (index) => Particle());
+    particles = [];
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final count = Responsive.isMobile(context)
+        ? 18
+        : Responsive.isTabletOrSmaller(context)
+            ? 28
+            : 40;
+    if (particles.length != count) {
+      particles = List.generate(count, (_) => Particle());
+    }
   }
 
   @override
@@ -61,7 +75,8 @@ class _AnimatedBackgroundState extends State<AnimatedBackground>
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return RepaintBoundary(
+      child: SizedBox(
       width: double.infinity,
       height: double.infinity,
       child: Stack(
@@ -258,6 +273,7 @@ class _AnimatedBackgroundState extends State<AnimatedBackground>
           ),
         ],
       ),
+    ),
     );
   }
 }

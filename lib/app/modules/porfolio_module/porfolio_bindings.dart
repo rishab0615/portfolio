@@ -7,6 +7,6 @@ import 'package:get/get.dart';
 class porfolioBinding implements Bindings {
   @override
   void dependencies() {
-    Get.lazyPut(() => PortfolioController());
+    Get.put(PortfolioController(), permanent: true);
   }
 }
